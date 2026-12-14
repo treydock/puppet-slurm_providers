@@ -11,6 +11,7 @@
     slurm_version:
       - '26.05.6'
       - '25.11.9'
+      - '26.11.0'
 .rubocop.yml:
   profiles:
     strict:
