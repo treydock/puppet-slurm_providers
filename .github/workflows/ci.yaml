@@ -7,6 +7,9 @@ on:
       - master
   pull_request:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   unit:
@@ -54,6 +57,7 @@ jobs:
         slurm_version:
           - "26.05.6"
           - "25.11.9"
+          - "26.11.0"
     env:
       BUNDLE_WITHOUT: release
       BEAKER_debug: true
